@@ -389,12 +389,19 @@ SHZ_FORCE_INLINE bool shz_quadratic_roots(float a, float b, float c,
         return true;
 
     // Two real roots
+    // We use the Citardauq formula to avoid catastrophic cancellation when b^2 >> |4ac|)
     } else if(discriminant > 0.0f) {
-        const float denom = shz_invf(two_a);
-        const float root = shz_sqrtf_fsrra(discriminant);
+        const float q  = shz_fabsf(b) + shz_sqrtf_fsrra(discriminant);
+        const float r1 = shz_divf(q, two_a);
+        const float r2 = shz_divf_fsrra(two_c, q); // q > 0.0f is guaranteed when discriminant > 0.0f
 
-        *root1 = (-b + root) * denom;
-        *root2 = (-b - root) * denom;
+        if(b < 0.0f) {
+            *root1 = r1;
+            *root2 = r2;
+        } else {
+            *root1 = -r2;
+            *root2 = -r1;
+        }
         return true;
 
     // Two imaginary roots

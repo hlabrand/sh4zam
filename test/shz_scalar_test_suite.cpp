@@ -781,6 +781,11 @@ GBL_TEST_CASE(quadratic_roots)
     GBL_TEST_CALL(test(-1.0f,  0.0f,   4.0f, -2.0f,         2.0f));
     GBL_TEST_CALL(test( 1.0f,  0.0f,  -2.0f,  1.41421356f, -1.41421356f));
     GBL_TEST_CALL(test( 0.5f,  3.0f,   4.0f, -2.0f,        -4.0f));
+    // Bad cancellation cases
+    GBL_TEST_CALL(test( 1.0f, -5000.0f, 5000.0f,  4998.9998f,    1.0002001f));
+    GBL_TEST_CALL(test( 1.0f, -1e8f,    1e8f,     1e8f,          1.0f));
+    GBL_TEST_CALL(test( 1.0f,  1e8f,    1e8f,    -1.0f,         -1e8f));
+    GBL_TEST_CALL(test( 1.0f, -5.0f,    0.0f,     5.0f,          0.0f));
 
     {
         float root1 = 1.0f, root2 = 1.0f;
